@@ -47,8 +47,7 @@ const config = {
     externalSymbolLinkMappings: {
         //Note that "!" must be appended (e.g. {@link !Error}) for globals.
         //The typedoc-plugin-mdn-links will handle most of these.
-        "global": {
-        },
+        global: {},
     },
     //Search all of the packages in the monorepo.
     entryPointStrategy: EntryPointStrategy.Packages,

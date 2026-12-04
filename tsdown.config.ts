@@ -32,9 +32,7 @@ const config: UserConfig = defineConfig({
     //and that there are multiple packages to build.
     workspace: {
         //Select the specific spot the packages to operate are in.
-        include: [
-            "packages/*"
-        ]
+        include: ["packages/*"],
     },
 
     //Enables generation of TypeScript declaration files,

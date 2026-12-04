@@ -8,6 +8,7 @@
     "scripts": {
         "add-package": "tsx ./config/template/scripts/AddPackage.ts",
         "knip": "knip --config config/knip/knip.config.ts",
+        "typecheck": "tsc --noEmit --project packages/*/tsconfig.json",
         "lint": "eslint --config ./config/eslint/eslint.config.mjs",
         "fix": "eslint --fix --config ./config/eslint/eslint.config.mjs",
         "format": "prettier --config ./config/prettier/prettierrc.config.js --ignore-path ./config/prettier/.prettierignore --write .",
@@ -18,7 +19,6 @@
         "dev": "tsdown --watch",
         "test": "vitest --config ./config/vitest/vitest.config.ts",
         "release": "bumpp --configFilePath ./config/bumpp/bump.config.ts -r",
-        "prepublishOnly": "pnpm run build",
         "doc": "typedoc --options config/typedoc/typedoc.config.js"
     },
     "devDependencies": {

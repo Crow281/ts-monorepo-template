@@ -43,6 +43,17 @@ If one of your files is conducting a valid import in a way that
 knip does not recognize, then you can add it to config property
 ignoreUnresolved.
 
+## Typecheck
+
+The following script verifies that all TypeScript types are being used correctly:
+
+```Console
+npm run typecheck
+```
+
+It works by compiling every package with TypeScript and without output
+to detect any type errors throughout the workspace.
+
 ## Lint
 
 The following script allows you to use
@@ -202,6 +213,10 @@ To do the same for a new project:
 - Go to the Git project's settings and click on the "Pages" button
   to open the GitHub Pages menu. You can select the "gh-pages" branch
   to host it.
+- Make sure a .nojekyll file is at the root of the gh-pages branch,
+  to disable Jekyll.
+  Otherwise, any pages starting with underscores (e.g. "_")
+  will be mistaken for Jekyll files and won't be added to the website.
 
 Whenever you have a major update, you will probably want to archive
 the old documentation in a folder named after the version it referred to.
@@ -244,4 +259,19 @@ Note that update will also run its own audit:
 
 ```Console
 npm audit
+```
+
+## Publishing
+
+When you want to publish your package to the public,
+use the NPM publish tool, marked with the access public flag:
+
+```Console
+npm publish --access=public
+```
+
+If you want to mark it as a beta, append "--tag beta":
+
+```Console
+npm publish --access=public --tag beta
 ```

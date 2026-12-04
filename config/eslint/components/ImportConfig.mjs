@@ -22,8 +22,8 @@
  * THE SOFTWARE.
  */
 import * as importAlias from "@limegrass/eslint-plugin-import-alias";
-import { importX } from "eslint-plugin-import-x";
 import { createTypeScriptImportResolver } from "eslint-import-resolver-typescript";
+import { importX } from "eslint-plugin-import-x";
 
 /**
  * The ESLint configuration integrating import checking.
@@ -53,11 +53,11 @@ const config = [
                         "./packages/*/tsconfig.json",
 
                         //tsconfig file for the unit test scripts.
-                        "./packages/*/tests/tsconfig.json"
-                    ]
-                })
-            ]
-        }
+                        "./packages/*/tests/tsconfig.json",
+                    ],
+                }),
+            ],
+        },
     },
 
     //Enforces import aliases for various project scripts.
@@ -81,6 +81,42 @@ const config = [
         //Tell it to treat non-aliases as errors.
         rules: {
             "@limegrass/import-alias/import-alias": ["error"],
+        },
+    },
+
+    //Enforces consistent type importing.
+    {
+        rules: {
+            //Rule enforcing use of the type keyword in imports.
+            "@typescript-eslint/consistent-type-imports": [
+                "error",
+                {
+                    //Use type imports.
+                    prefer: "type-imports",
+
+                    //Separate type imports from regular imports.
+                    fixStyle: "separate-type-imports",
+                },
+            ],
+
+            //Rule enforcing that the type keyword is consistently placed.
+            "import-x/consistent-type-specifier-style": [
+                "error",
+                "prefer-top-level",
+            ],
+        },
+    },
+
+    //Enforces no duplicate imports.
+    {
+        rules: {
+            "import-x/no-duplicates": [
+                "warn",
+                {
+                    //Treat queries as different imports.
+                    considerQueryString: true,
+                },
+            ],
         },
     },
 ];
