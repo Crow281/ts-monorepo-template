@@ -141,8 +141,8 @@ const config = [
                 //Customizes how to operate on enums,
                 //where the default rules break with convention.
                 {
-                    "selector": "enumMember",
-                    "format": ["PascalCase"]
+                    selector: "enumMember",
+                    format: ["PascalCase"],
                 },
 
                 //Customizes how to operate on properties.

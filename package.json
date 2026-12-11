@@ -8,6 +8,8 @@
     "scripts": {
         "add-package": "tsx ./config/template/scripts/AddPackage.ts",
         "knip": "knip --config config/knip/knip.config.ts",
+        "generate:license": "tsx ./config/generate-license-file/Generate.ts",
+        "generate": "npm run generate:license",
         "typecheck": "tsc --noEmit --project packages/*/tsconfig.json",
         "lint": "eslint --config ./config/eslint/eslint.config.mjs",
         "fix": "eslint --fix --config ./config/eslint/eslint.config.mjs",
@@ -33,6 +35,7 @@
         "eslint-import-resolver-typescript": "^4.4.5",
         "eslint-plugin-import-x": "^4.17.1",
         "eslint-plugin-tsdoc": "^0.5.2",
+        "generate-license-file": "^4.2.5",
         "globals": "^17.11.0",
         "knip": "^6.32.3",
         "mustache": "^4.2.0",
