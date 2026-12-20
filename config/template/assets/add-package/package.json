@@ -28,7 +28,8 @@
         "dist",
         "src",
         "LICENSE",
-        "README.md"
+        "README.md",
+        "THIRD-PARTY-LICENSES"
     ],
     "devDependencies": {},
     "dependencies": {},
