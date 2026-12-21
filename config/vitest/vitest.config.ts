@@ -41,6 +41,39 @@ const config: UserConfig = defineConfig({
         //List of glob patterns to NOT test,
         //even if they are part of a glob pattern in include.
         exclude: [],
+
+        //Makes vitest give a report, containing an
+        //overview of how much code
+        //is and isn't covered by unit tests.
+        coverage: {
+            //Which tool to measure tested code with.
+            provider: "v8",
+
+            //What formats to generate the report with.
+            //Whether the report should be simple text
+            //or something prettier like HTML.
+            reporter: [
+                //Reports as simple text.
+                //Better if you just want a quick glance.
+                "text",
+
+                //Reports in a pretty HTML file.
+                //Better if you need to look at a large project in detail.
+                "html",
+            ],
+
+            //Maximum percentage of code out of 100
+            //allowed to not be covered by unit testing.
+            thresholds: {
+                lines: 80,
+                functions: 80,
+                branches: 70,
+                statements: 80,
+            }
+        },
+
+        //What kind of environment we expect vitest to run in.
+        environment: "node",
     },
     //Tells Vitest how to resolve paths.
     resolve: {
